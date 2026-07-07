@@ -1,0 +1,119 @@
+.loader-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 3.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--glass-border);
+}
+
+.loader-visual {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.loader-pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  border: 2px solid var(--color-primary);
+  animation: pulse-grow 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.loader-icon {
+  position: relative;
+  z-index: 1;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scale-pulsate 3s ease-in-out infinite, rotate-sparkle 8s linear infinite;
+}
+
+.loader-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.loader-step {
+  font-size: 0.925rem;
+  color: var(--color-text-muted);
+  min-height: 24px;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.loader-progress-bar {
+  width: 160px;
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.loader-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  animation: slide-indefinitely 1.8s infinite ease-in-out;
+  transform-origin: left;
+}
+
+/* Keyframe Animations */
+@keyframes pulse-grow {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes scale-pulsate {
+  0%, 100% {
+    transform: scale(1);
+    color: var(--color-primary);
+  }
+  50% {
+    transform: scale(1.2);
+    color: var(--color-secondary);
+  }
+}
+
+@keyframes rotate-sparkle {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slide-indefinitely {
+  0% {
+    transform: translateX(-100%) scaleX(0.2);
+  }
+  50% {
+    transform: translateX(-10%) scaleX(0.8);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.2);
+  }
+}
